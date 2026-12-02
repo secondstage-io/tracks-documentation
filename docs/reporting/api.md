@@ -147,8 +147,8 @@ A ratio is never an average of daily ratios: a channel's `cpi` is its total cost
 | `*_cr_pct` | Rate per click |
 | `*_cvr_pct` | Rate per tracked website visit |
 | `retention_dN_pct` | Share of a cohort active on **exactly** day N after install |
-| `churn_rate_30d_pct` | Share of 30-day-old cohorts that never returned on days 1–30 |
-| `reactivated_players` | Players who came back after 30+ days away |
+| `churn_rate_30d_pct` | First-month churn: of installs at least 30 days old, the share with no session on days 1–30 after install |
+| `reactivated_players` | Players who played again after 30 or more full days without playing |
 
 Not available in the API: estimated revenue and ROAS %. They are shown in the dashboards only.
 

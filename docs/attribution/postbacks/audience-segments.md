@@ -17,7 +17,7 @@ Audience segments are two optional postback events that exist to **build audienc
 | Segment | Event | A player qualifies when | Sent |
 |---|---|---|---|
 | **Returned in week 2** | `TRACKS_Week2_Active` | They played on any day 7–13 after their install | Once per player |
-| **Lapsed players** | `TRACKS_Lapsed_30d` | They have not played for 30 full days | Once each time they lapse |
+| **Lapsed players** | `TRACKS_Lapsed_30d` | They have not played for 30 full days (inactive players) | Once each time they lapse |
 
 - **Returned in week 2** is an engaged-owner signal: the player bought the game and came back after the first week.
 - **Lapsed players** are owners who stopped playing. A player who returns and later lapses again is sent again, so the audience reflects the current lapse.
@@ -112,5 +112,5 @@ With GA4 linked to Google Ads (**Admin → Product links → Google Ads links**,
 
 - **Reach.** Only players matched to a platform's click (or GA4 visitor) can be sent. Platforms then silently remove people they cannot or may not target, as described in [Conversions & Audiences](conversions-audiences.md#audience-size-limits).
 - **Consent.** In regions where personalized advertising needs consent, the platforms may leave some players out of the targetable part of an audience. Compare the audience size in the ad platform with the number of events sent.
-- **No attribution credit.** Lapsed players' clicks are usually older than any attribution window, so platforms will rarely credit a return to the retargeting campaign. Judge a lapsed campaign by comparing return rates against a holdout group (ask us).
+- **No attribution credit.** Lapsed players' clicks are usually older than any attribution window, so platforms will rarely credit a return to the retargeting campaign. Judge a lapsed campaign by comparing how many players come back (reactivations) against a holdout group (ask us).
 - **Event age.** Daily events are sent within about 60 hours of qualifying, inside GA4's 72-hour limit and the 7-day limit of Meta and Snapchat.
