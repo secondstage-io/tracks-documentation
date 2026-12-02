@@ -166,7 +166,7 @@ The 30-day window is the default and can be changed per game. Rule 1 is switched
 What this means when reading the numbers:
 
 - **"Meta DLC activations" with rule 1 off** means players Meta acquired who then got a DLC, not purchases a Meta ad drove.
-- **Lapsed players.** A player inactive for 30+ days who comes back counts as a reactivation, with its own source. If they come back by buying a DLC, they show in both reports; the two are not merged. See [Player Lifecycle](player-lifecycle.md).
+- **Lapsed players.** A player who comes back after 30 or more full days without playing counts as a reactivation, with its own source. If they come back by buying a DLC, they show in both reports; the two are not merged. See [Player Lifecycle](player-lifecycle.md).
 
 ### Sending DLC conversions back to ad platforms
 

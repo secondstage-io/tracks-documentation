@@ -96,8 +96,8 @@ The medium through which marketing messages are delivered, such as gaming websit
 **Channel Grouping**  
 Paid or Organic, derived from the channel.
 
-**Churn 30d**  
-The share of Matured Installs (installed 30 or more days ago) with no game session on days 1 to 30 after install. See [Player Lifecycle](reporting/player-lifecycle.md).
+**Churn 30d (Churn Rate %, 30-day lookback)**  
+First-month churn: the share of new installs that never played again in their first 30 days. Two rules: an install is only judged once it is at least 30 days old (a Matured Install), and it counts as churned when it had no game session on days 1 to 30 after the install day. Activity after day 30 is not looked at and never changes the label. A player who stops playing later is not counted here (see Inactive Players, Reactivated Player). See [Player Lifecycle](reporting/player-lifecycle.md).
 
 **Consent Mode (GCS)**  
 Google Consent Mode v2 tells Google tags, and through GTM the other ad platforms, what a website visitor agreed to. Google records it as a GCS code on every hit: G100 (nothing allowed), G101 (analytics only) or G111 (analytics and advertising). See [Website Tracking & Consent](platform/website-tracking.md).
@@ -141,7 +141,7 @@ The number of installs attributed to the same day (within the first 24 hours) wh
 The number of installs attributed to the period from day 0 (day of first ad engagement) up to day N (1, 3, 7, 14, or 30). It includes installs that happen immediately or within the respective number of days after the user first engaged with the ad or campaign.
 
 **D1 / D3 / D7 / D14 / D30 Retention**  
-The share of an install cohort active on **exactly** day N after install (N = 1, 3, 7, 14, 30). Not cumulative: a player who skips day 7 but plays on day 14 counts for D14 only. See [Player Lifecycle](reporting/player-lifecycle.md).  
+The share of an install cohort active on **exactly** day N after install (N = 1, 3, 7, 14, 30). Not cumulative: a player who skips day 7 but plays on day 14 counts for D14 only. For "came back at least once by day N", see Returned by DN. See [Player Lifecycle](reporting/player-lifecycle.md).  
 
 **DAU (Daily Active Users)**  
 The total number of unique players who opened the game on a specific day, consisting of both new installs and returning users.   
@@ -198,6 +198,9 @@ The TRACKS deployment model: the services and per-player data run in your own Go
 **Impressions**  
 The number of times an advertisement is displayed to users, regardless of whether it was clicked or not. One impression is counted each time the ad appears on a user’s screen.
 
+**Inactive Players (30d+)**  
+Players seen so far who have had no game session in the last 30 days, on a given date. A daily snapshot: never add it up across dates. See [Player Lifecycle](reporting/player-lifecycle.md).
+
 **Influencer / Streamer Analytics Metrics**  
 Metrics related to the performance and impact of content created by influencers or streamers, such as engagement rates and audience reach.
 
@@ -216,7 +219,10 @@ A unique string of numbers separated by periods (IPv4) or colons (IPv6) that ide
 ## M
 
 **Matured Installs 30d**  
-The subset of total installs consisting of players who installed the game 30 days ago or longer, used as the baseline for calculating long-term churn and return rates.
+Installs that are at least 30 days old, so their first month (days 1 to 30 after install) is over. It is the eligibility rule and the baseline for Churn Rate and Return Rate; the activity checked is still days 1 to 30 after install.
+
+**Month-2 Return %**  
+The share of installs at least 60 days old that played at least once on days 31 to 60 after install. See [Player Lifecycle](reporting/player-lifecycle.md).
 
 **Markov Chain**  
 A statistical model used to predict future events based on the probabilities of previous events, often applied in attribution modeling.
@@ -262,7 +268,7 @@ A purchase event triggered through the TRACKS platform by sending a postback. Th
 ## R
 
 **Reactivated Player**  
-A player who returns to the game after more than 30 days without playing (31 or more days between active days). Each such return counts as a reactivation.
+A player who returns to the game after 30 or more full days without playing (31 or more days between active days), at any point in their life. Each such return counts as a reactivation. A reactivation does not change the player's first-month churn label.
 
 **Referrer**  
 The source (such as a website, ad, or platform) that directed a user to a particular page or store, typically captured via HTTP headers or URL parameters.
@@ -271,12 +277,24 @@ The source (such as a website, ad, or platform) that directed a user to a partic
 A read-only HTTP API that returns your TRACKS performance, attribution and player-lifecycle data as JSON or CSV, served from your own Google Cloud project. See [Reporting API](reporting/api.md).
 
 **Return Rate % (30d Lookback)**  
-The share of Matured Installs (installed 30 or more days ago) that played at least once on days 1 to 30 after install. Return Rate and Churn Rate add up to 100%.
+The share of Matured Installs (at least 30 days old) that played at least once on days 1 to 30 after the install day. Return Rate and Churn Rate add up to 100%. Not the same as Share of Returning Players.
+
+**Returned by D1 / D3 / D7 / D14 / D30**  
+Cumulative retention: the share of installs at least N days old that played at least once on days 1 to N after install. Returned by D30 checks the same days as Return Rate %; it waits until day 30 is over, so the newest day of installs appears one day later.
+
+**Returning Players**  
+Distinct players in the date range who played on at least one day after their install day. Players with no install record (for example, installed before tracking started) always count as returning.
 
 **ROAS (Return on Ad Spend)**  
 A metric that measures the revenue generated from advertising campaigns relative to the amount spent on those campaigns.
 
 ## S
+
+**Share of Reactivated Players %**  
+Reactivated players ÷ distinct players active in the date range.
+
+**Share of Returning Players %**  
+Returning players ÷ distinct players active in the date range: how many of the people who played were not on their first day only. It covers your whole player base, not only new installs, so it is usually much higher than Return Rate %.
 
 **Strategy**  
 The overall plan or approach used to achieve marketing objectives, including the selection of audiences, channels, targeting, and creative elements.
@@ -338,6 +356,9 @@ Each platform defines a view differently, so don't add video views up across cha
 
 **WAU (Weekly Active Users)**  
 The total count of unique players who opened the game at least once within the last 7 days.
+
+**Week-2 Return %**  
+The share of installs at least 14 days old that played at least once on days 8 to 14 after install.
 
 **Web Analytics Metrics**  
 Metrics used to evaluate the performance of a website, including metrics such as page views, session duration, and bounce rate.

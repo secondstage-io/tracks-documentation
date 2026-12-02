@@ -73,7 +73,7 @@ Every metric comes in two flavours: **Paid** counts only events attributed to an
 | Revenue | Value of those orders, converted to your reporting currency from the local price charged |
 | ROAS % | (Paid revenue − cost) ÷ cost, from actual purchase revenue. Negative means paid revenue has not yet covered cost. Premium games use a different, [estimated ROAS](../reporting/roas.md) |
 | Avg. Daily Active Users | Distinct accounts with a play session per day |
-| Retention (D1, D7, D30) | Share of an install cohort that plays again on day N after install (see [Player Lifecycle](../reporting/player-lifecycle.md)) |
+| Retention (D1, D7, D30) | Share of an install cohort that plays on exactly day N after install (see [Player Lifecycle](../reporting/player-lifecycle.md)) |
 | CPQ | Cost per quality, an awareness metric (see the [Glossary](../glossary.md#c)) |
 
 **Dates.** Installs, accounts and purchases are dated on the day the player did them, not the day the data arrived. Charts labelled "Cohorted by Campaign Date" place each install on the date of the ad click that earned it, so spend and its result sit on the same day.
